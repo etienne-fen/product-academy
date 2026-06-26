@@ -683,31 +683,32 @@ main {
 }
 
 .skill-card-flat {
-    min-height: 180px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
     position: relative;
     overflow: hidden;
+    padding: 0;
+    border-radius: var(--rounded-xl);
+    background: var(--background-neutral-default);
+    box-shadow: 0 4px 16px rgba(15, 15, 40, 0.10);
     transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
     cursor: pointer;
 }
 
 .skill-card-flat:hover {
-    transform: scale(1.02);
+    transform: translateY(-3px);
     border-color: var(--border-interactive-default);
-    box-shadow: 0 6px 20px rgba(45, 43, 107, 0.14);
+    box-shadow: 0 12px 30px rgba(15, 15, 40, 0.18);
 }
 
 .skill-card-flat::after {
     content: "";
     position: absolute;
-    inset: auto -20% -40% auto;
+    inset: auto -15% -30% auto;
     width: 160px;
     height: 160px;
     border-radius: 999px;
-    background: radial-gradient(circle, rgba(45, 43, 107, 0.08), transparent 70%);
+    background: radial-gradient(circle, rgba(0, 178, 178, 0.07), transparent 70%);
     pointer-events: none;
 }
 
@@ -734,6 +735,7 @@ main {
     color: #ffffff;
 }
 
+
 .skill-card-open-btn::after {
     content: attr(data-tooltip);
     position: absolute;
@@ -759,11 +761,15 @@ main {
     transform: translateY(0);
 }
 
-.skill-card-topline {
+.skill-card-header {
+    background: linear-gradient(135deg, rgba(0,178,178,0.10), rgba(45,43,107,0.06));
+    border-radius: calc(var(--rounded-xl) - 1px) calc(var(--rounded-xl) - 1px) 0 0;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(0, 178, 178, 0.14);
     display: flex;
-    align-items: start;
+    align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
 }
 
 .skill-card-meta {
@@ -775,6 +781,20 @@ main {
 .skill-card-body {
     position: relative;
     z-index: 1;
+}
+
+.skill-card-flat .skill-card-body {
+    padding: 14px 16px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.skill-card-flat .skill-card-title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.28;
 }
 
 .skill-card-subtitle,
@@ -2067,14 +2087,15 @@ main {
 
 /* Close button sits over the dark header */
 .modal-panel > .icon-button {
+    z-index: 10;
     background: rgba(255, 255, 255, 0.10);
     border-color: rgba(255, 255, 255, 0.15);
     color: #ffffff;
 }
 
 .modal-panel > .icon-button:hover {
-    background: rgba(255, 255, 255, 0.20);
-    border-color: rgba(255, 255, 255, 0.30);
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.35);
     color: #ffffff;
 }
 

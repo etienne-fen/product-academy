@@ -320,16 +320,14 @@ function renderExplorer() {
 
     grid.innerHTML = data.map(item => `
         <button class="skill-card skill-card-flat" type="button" data-skill-id="${item.id}">
-            <span class="skill-card-topline">
-                <span class="skill-card-meta">
-                    <span class="skill-card-id">${item.cat}</span>
-                    <span class="skill-card-subcategory">${item.sub}</span>
-                </span>
+            <span class="skill-card-header">
+                <span class="skill-card-id">${item.cat}</span>
                 <span class="skill-card-open-btn" data-tooltip="Fiche complète" aria-label="Fiche complète">
                     <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 11.5L11.5 1.5M11.5 1.5H6.5M11.5 1.5V6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
             </span>
             <div class="skill-card-body">
+                <span class="skill-card-subcategory">${item.sub}</span>
                 <h3 class="skill-card-title">${item.skill.split(' ').slice(1).join(' ')}</h3>
             </div>
         </button>
