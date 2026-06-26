@@ -1,0 +1,478 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Product Academy by Converteo</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+	<!-- ===== HOME PAGE ===== -->
+	<div id="home-page" class="home-page">
+		<div class="home-inner">
+
+			<!-- Nav -->
+			<nav class="home-nav">
+				<div class="home-logo">
+					<img src="https://i.postimg.cc/4xkbRghj/DEKUPLE-Logos-RVB-Converteo-blanc-WEB.png" alt="Converteo" class="home-logo-img"/>
+				</div>
+			</nav>
+
+			<!-- Hero -->
+			<div class="home-hero">
+				<p class="home-eyebrow">Product learning path</p>
+				<h1 class="home-title">Product Academy<br><span class="home-title-accent">by Converteo</span></h1>
+				<p class="home-desc">Un panorama complet des compétences PM attendues chez Converteo. Explorez les compétences et profils cibles. Evaluez vos compétences et construisez votre propre parcours de connaissances.</p>
+			</div>
+
+			<!-- Entry cards -->
+			<div class="home-cards">
+				<button class="home-card" onclick="switchTab('explorer')">
+					<div class="home-card-top">
+						<div class="home-card-icon">
+							<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+								<circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.7"/>
+								<path d="M7.5 14.5l2-5 5-2-2 5-5 2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+							</svg>
+						</div>
+						<div class="home-card-arrow">
+							<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+								<path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</div>
+					</div>
+					<h2 class="home-card-title">Skills Explorer</h2>
+					<p class="home-card-desc">Parcourez le catalogue complet des compétences Product Manager, organisées par domaine et catégorie.</p>
+				</button>
+
+				<button class="home-card" onclick="switchTab('profiles')">
+					<div class="home-card-top">
+						<div class="home-card-icon">
+							<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+								<circle cx="8" cy="7" r="3" stroke="currentColor" stroke-width="1.7"/>
+								<circle cx="16" cy="9" r="2.2" stroke="currentColor" stroke-width="1.7"/>
+								<path d="M2 18c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+								<path d="M16 14c2 0 4 1.3 4 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+							</svg>
+						</div>
+						<div class="home-card-arrow">
+							<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+								<path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</div>
+					</div>
+					<h2 class="home-card-title">Profils cibles</h2>
+					<p class="home-card-desc">Explorez les 3 profils cibles de la Team Product et leurs signatures de compétences distinctives.</p>
+				</button>
+
+				<button class="home-card" onclick="switchTab('test')">
+					<div class="home-card-top">
+						<div class="home-card-icon">
+							<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+								<polygon points="11,2 20,7 20,15 11,20 2,15 2,7" stroke="currentColor" stroke-width="1.7" fill="none"/>
+								<polygon points="11,6.5 16,9.5 16,13.5 11,16.5 6,13.5 6,9.5" stroke="currentColor" stroke-width="1.7" fill="none" opacity="0.5"/>
+								<circle cx="11" cy="11" r="1.8" fill="currentColor"/>
+							</svg>
+						</div>
+						<div class="home-card-arrow">
+							<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+								<path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</div>
+					</div>
+					<h2 class="home-card-title">Self Assessment</h2>
+					<p class="home-card-desc">Évaluez vos compétences PM et obtenez une analyse complète de votre profil face à notre benchmark.</p>
+				</button>
+
+				<button class="home-card" onclick="switchTab('parcours')">
+					<div class="home-card-top">
+						<div class="home-card-icon">
+							<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+								<path d="M3 11h4l3-7 4 14 3-7h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</div>
+						<div class="home-card-arrow">
+							<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+								<path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</div>
+					</div>
+					<h2 class="home-card-title">Product Tracks</h2>
+					<p class="home-card-desc">Découvrez le parcours de formation en deux cycles : du socle commun à l'expertise propre à chaque type de profil.</p>
+				</button>
+			</div>
+
+			<!-- Footer -->
+			<footer class="home-footer">
+				<p class="home-footer-text">© 2026 Converteo — Product Academy</p>
+			</footer>
+		</div>
+	</div>
+
+	<!-- ===== APP SHELL (hidden until a view is selected) ===== -->
+	<div id="app-shell" class="app-shell is-hidden">
+		<header class="app-header">
+			<div class="page-frame header-row">
+				<button class="header-logo-btn" onclick="switchTab('home')" title="Accueil">
+					<img src="https://i.postimg.cc/4xkbRghj/DEKUPLE-Logos-RVB-Converteo-blanc-WEB.png" alt="Converteo" class="header-logo-img"/>
+				</button>
+				<nav class="tabbar" aria-label="Navigation principale">
+				<button id="nav-explorer" class="tab-button is-active" onclick="switchTab('explorer')">Skills Explorer</button>
+				<button id="nav-profiles" class="tab-button" onclick="switchTab('profiles')">Profils Cibles</button>
+				<button id="nav-test" class="tab-button" onclick="switchTab('test')">Self Assessment</button>
+				<button id="nav-parcours" class="tab-button" onclick="switchTab('parcours')">Product Tracks</button>
+				</nav>
+			</div>
+		</header>
+
+		<main class="page-frame page-main">
+			<section id="view-explorer" class="view-section">
+				<div class="section-header">
+					<div>
+						<h2 class="section-title">Skills explorer</h2>
+						<p class="section-copy">Découvrez ici l'intégralité des compétences que l'on peut attendre d'un Product Manager chez Converteo.</p>
+					</div>
+				</div>
+				<div class="panel explorer-panel">
+					<div class="explorer-toolbar">
+						<div class="explorer-controls">
+							<div class="input-group explorer-search-group">
+								<label class="field-label" for="skill-search">Rechercher</label>
+								<input id="skill-search" class="field-input search-field" type="search" placeholder="Rechercher une compétence…" oninput="handleSearch(this.value)" autocomplete="off" />
+							</div>
+							<div class="input-group explorer-filter-group">
+								<label class="field-label" for="category-filter">Catégorie</label>
+								<select id="category-filter" class="field-input select-field" onchange="handleCategoryChange(this.value)"></select>
+							</div>
+						</div>
+						<div class="metric-inline-group">
+							<div class="metric-inline-card"><span class="metric-label">Compétences</span><span id="metric-skills" class="metric-inline-value">0</span></div>
+							<div class="metric-inline-card"><span class="metric-label">Catégories</span><span id="metric-domains" class="metric-inline-value">0</span></div>
+						</div>
+					</div>
+					<div id="skills-grid" class="skill-card-grid"></div>
+				</div>
+			</section>
+
+			<!-- Profiles View -->
+			<section id="view-profiles" class="view-section is-hidden">
+
+				<!-- Hero: intro text + radar -->
+				<div class="pf-hero">
+					<div class="pf-hero-text">
+						<div class="pf-eyebrow">56 compétences · 8 catégories · 3 profils d'expertises product</div>
+						<h2 class="pf-title">Trois profils,<br>un même <em>socle</em>,<br>des forces distinctes.</h2>
+						<p class="pf-lead">Les trois archétypes de la practice Product et leurs profils de compétences distinctifs. Sélectionnez une carte pour déplier le détail du profil, de ses domaines d'expertises générales jusqu'au détail de chaque compétence.</p>
+						<div class="pf-meta">
+							<div><span class="pf-meta-n">3</span><span class="pf-meta-l">Profils</span></div>
+							<div><span class="pf-meta-n">8</span><span class="pf-meta-l">Catégories</span></div>
+							<div><span class="pf-meta-n">56</span><span class="pf-meta-l">Compétences</span></div>
+						</div>
+					</div>
+					<div class="pf-radar-card">
+						<div class="pf-radar-head">
+							<span class="pf-radar-title">Profil shape sur chaque catégorie</span>
+							<span class="pf-radar-scale">échelle 1–4</span>
+						</div>
+						<svg id="profiles-radar" viewBox="0 0 480 420" aria-label="Radar des compétences par profil"></svg>
+						<div class="profiles-legend" id="profiles-legend"></div>
+					</div>
+				</div>
+
+				<!-- Cards + detail -->
+				<div class="pf-section">
+					<div class="pf-sec-head">
+						<span class="pf-sec-num">01 — Les profils</span>
+						<h3 class="pf-sec-title">Découvrez le détail de chaque profil</h3>
+						<p class="pf-sec-intro">Sélectionne une carte pour l'isoler sur le radar et déplier sa signature : rôle, éléments distinctifs, exemples de missions et détail des 56 compétences.</p>
+					</div>
+					<div class="pf-arch-grid" id="profiles-arch-grid"></div>
+					<div class="pf-arch-detail" id="profiles-arch-detail"></div>
+				</div>
+
+			</section>
+
+			<!-- Parcours View -->
+			<section id="view-parcours" class="view-section is-hidden">
+
+				<!-- Page intro -->
+				<div class="parc-hero">
+					<div class="parc-hero-text">
+						<div class="parc-eyebrow">Parcours de formation · 2 cycles · 1 socle commun complet</div>
+						<h2 class="parc-title">Deux cycles,<br>une trajectoire <em>claire</em>.</h2>
+						<p class="parc-lead">Du socle de consultant à l'expertise revendiquée — un parcours commun d'abord, puis une spécialisation propre à chaque ambition.</p>
+					</div>
+					<div class="parc-cycle-flow">
+						<div class="parc-cycle-card parc-cycle-c1">
+							<span class="parc-cycle-badge">Cycle 1</span>
+							<h3>Socle commun</h3>
+							<p>Pour tous les profils. 5 briques qui rendent un consultant product opérationnel, fluent en IA, Data, Tech et Design, et capable de driver son produit.</p>
+							<div class="parc-cycle-pills">
+								<span>5 briques</span><span>Certif. PSPO 1 & 2</span><span>Tous profils</span>
+							</div>
+						</div>
+						<div class="parc-cycle-connector" aria-hidden="true">
+							<svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+								<path d="M6 16h20M18 8l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</div>
+						<div class="parc-cycle-card parc-cycle-c2">
+							<span class="parc-cycle-badge">Cycle 2</span>
+							<h3>Expertise par profil</h3>
+							<p>Spécifique à chaque archétype. 2 majeurs + 1 mineur, des formats dédiés et un projet de validation.</p>
+							<div class="parc-cycle-pills">
+								<span>2 majeurs + 1 mineur</span><span>Projet validation</span><span>Ambition personnelle</span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Cycle 1 -->
+				<div class="parc-section">
+					<div class="parc-sec-head">
+						<span class="parc-sec-num">01 — Cycle 1</span>
+						<h3 class="parc-sec-title">Le socle commun des Product People</h3>
+						<p class="parc-sec-intro">Commun à tous les profils. Cinq briques qui font un Product People Converteo complet : la posture de conseil, la maîtrise de l'IA et de la data, le socle tech & cloud, et les fondamentaux du product management certifiés.</p>
+					</div>
+					<div class="parc-socle-list" id="parc-c1-grid"></div>
+					<div class="parc-c1-output">
+						<span class="parc-c1-arrow">→</span>
+						<span>En sortie de cycle 1 : <strong>un consultant Product Converteo complet</strong>, solide sur ses cinq briques — conseil, IA, data, tech et design — et certifié sur le produit (PSPO 1 &amp; 2), prêt à se spécialiser.</span>
+					</div>
+				</div>
+
+				<!-- Cycle 2 -->
+				<div class="parc-section">
+					<div class="parc-sec-head">
+						<span class="parc-sec-num">02 — Cycle 2</span>
+						<h3 class="parc-sec-title">Construire son expertise</h3>
+						<p class="parc-sec-intro">Spécifique à chacun selon ses ambitions : deux majeurs et une mineur à travailler, les formats de formation à créer, et le projet qui valide la compétence. Choisis un profil pour en découvrir le chemin.</p>
+					</div>
+					<div class="parc-c2-switch" id="parc-c2-switch"></div>
+					<div class="parc-c2-panel" id="parc-c2-panel"></div>
+				</div>
+
+			</section>
+
+			<section id="view-test" class="view-section is-hidden">
+				<div class="section-header">
+					<div>
+						<h2 class="section-title">Self Assessment</h2>
+						<p class="section-copy">Evaluez vos compétences product grâce à ce questionnaire. Vous pourrez ainsi obtenir une analyse complète de votre profil.</p>
+					</div>
+				</div>
+
+				<div id="onboarding-screen" class="panel" style="max-width: 620px;">
+					<div class="panel-header">
+						<div>
+							<h3 class="panel-title">Avant de commencer</h3>
+							<p class="panel-copy">Renseignez votre nom pour associer vos resultats à votre profil.</p>
+						</div>
+					</div>
+					<div class="input-group">
+						<label class="field-label" for="user-name-input">Nom</label>
+						<input id="user-name-input" class="field-input" type="text" placeholder="Ex: Lea Martin" aria-describedby="user-name-error" />
+						<div id="user-name-error" class="error-text" role="alert"></div>
+					</div>
+					<label class="consent-block">
+						<input type="checkbox" id="consent-checkbox" class="consent-checkbox" onchange="document.getElementById('start-assessment-btn').disabled = !this.checked">
+						<span class="consent-text">En démarrant cette évaluation, j'accepte que <strong>Converteo</strong> collecte et traite mes données personnelles (nom et résultats d'évaluation) dans le but d'analyser mon profil Product Manager et de le comparer à des benchmarks internes. Ce traitement est fondé sur mon consentement, conformément au <strong>Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679)</strong>. Je dispose d'un droit d'accès, de rectification, d'effacement et de portabilité de mes données, ainsi que d'un droit d'opposition, exerçables à tout moment auprès de Converteo.</span>
+					</label>
+					<div class="hero-actions">
+						<button id="start-assessment-btn" class="button button-primary" onclick="startAssessment()" disabled>Commencer</button>
+						<button class="button button-tertiary" onclick="switchTab('home')">Retour à l'accueil</button>
+					</div>
+				</div>
+
+				<div id="assessment-container" class="assessment-grid is-hidden">
+					<aside class="progress-card">
+						<div>
+							<p class="eyebrow">Progression</p>
+							<h3 class="panel-title">Évaluation en cours</h3>
+							<p id="progress-text" class="progress-label">Competence 1 / 0</p>
+						</div>
+						<div class="progress-track">
+							<div id="progress-bar" class="progress-bar"></div>
+						</div>
+	
+						<button id="assessment-back-button" class="button button-secondary" type="button" onclick="goToPreviousQuestion()">Retour</button>
+					</aside>
+
+					<div class="question-card">
+						<div class="question-block">
+							<div class="question-meta">
+								<span id="q-category" class="pill"></span>
+								<span id="q-sub" class="pill"></span>
+							</div>
+							<h3 id="q-title" class="question-title question-title-main"></h3>
+						<div class="question-description-box">
+							<p id="q-description" class="question-description"></p>
+						</div>
+							<div class="question-situation-card">
+								<span class="detail-label">Situation</span>
+								<p id="q-situation" class="question-situation-copy"></p>
+							</div>
+							<p class="question-copy question-tools"><span class="question-strong">Outils :</span> <span id="q-tools"></span></p>
+						</div>
+						<div class="rating-section">
+							<p class="rating-instruction">Choisissez votre niveau d'expertise pour cette compétence</p>
+							<div class="rating-grid" aria-label="Choisissez un niveau de maitrise">
+							<button class="rating-button rating-button-compact" type="button" onclick="handleAnswer(1)" title="Je comprends les bases mais j'ai encore besoin de cadre." aria-label="Débutant. Je comprends les bases mais j'ai encore besoin de cadre.">
+								<span class="rating-number">1</span>
+								<h4 class="rating-title">Débutant</h4>
+							</button>
+							<button class="rating-button rating-button-compact" type="button" onclick="handleAnswer(2)" title="Je suis autonome dans les cas courants." aria-label="Intermédiaire. Je suis autonome dans les cas courants.">
+								<span class="rating-number">2</span>
+								<h4 class="rating-title">Intermédiaire</h4>
+							</button>
+							<button class="rating-button rating-button-compact" type="button" onclick="handleAnswer(3)" title="Je gere les sujets complexes avec methode." aria-label="Avancé. Je gere les sujets complexes avec methode.">
+								<span class="rating-number">3</span>
+								<h4 class="rating-title">Avancé</h4>
+							</button>
+							<button class="rating-button rating-button-compact" type="button" onclick="handleAnswer(4)" title="Je structure, transmets et fais progresser les autres." aria-label="Expert. Je structure, transmets et fais progresser les autres.">
+								<span class="rating-number">4</span>
+								<h4 class="rating-title">Expert</h4>
+							</button>
+						</div>
+						</div>
+					</div>
+				</div>
+
+				<div id="loading-screen" class="loading-screen is-hidden">
+					<div class="loading-overlay">
+						<div class="spinner"></div>
+						<p class="loading-text">Analyse de vos résultats en cours...</p>
+					</div>
+				</div>
+
+				<div id="results-container" class="view-section is-hidden">
+					<div id="shared-view-banner" class="shared-banner is-hidden" aria-live="polite">
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 5.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+						<span id="shared-banner-text">Vous consultez les résultats de …</span>
+						<button class="shared-banner-cta button button-primary" onclick="startOwnAssessment()">Faire mon évaluation</button>
+					</div>
+					<div class="section-header">
+						<div>
+							<h2 id="results-title" class="section-title">Vos résultats</h2>
+							<p id="results-copy" class="section-copy">Découvrez votre profil de Product Manager par rapport aux profils de Converteo. Identifiez facilement vos points fortes et vos axes d'amélioration.</p>
+						</div>
+						<button id="share-btn" class="button button-primary" onclick="copyShareUrl(this)">
+							<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><circle cx="11" cy="2.5" r="1.5" stroke="currentColor" stroke-width="1.4"/><circle cx="4" cy="7.5" r="1.5" stroke="currentColor" stroke-width="1.4"/><circle cx="11" cy="12.5" r="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M9.6 3.4L5.4 6.6M5.4 8.4l4.2 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+							Partager mes résultats
+						</button>
+					</div>
+					<div class="export-actions">
+						<button class="button button-secondary export-btn" onclick="copyRadarPng(this)">
+							<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><rect x="1.5" y="4.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 4.5V3a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 13 3v5A1.5 1.5 0 0 1 11.5 9.5H10" stroke="currentColor" stroke-width="1.4"/></svg>
+							Copier le radar (PNG)
+						</button>
+						<button class="button button-secondary export-btn" onclick="exportExcel()">
+							<svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 1.5h6.5L12 4v9.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-12A.5.5 0 0 1 3 1.5Z" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 1.5V4H12M5 7.5h5M5 10h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+							Exporter les scores (Excel)
+						</button>
+					</div>
+					<div class="results-layout">
+						<div class="results-chart-card">
+							<div class="panel-header">
+								<div>
+									<h3 class="panel-title">Radar des compétences</h3>
+									<p class="panel-copy">Votre score comparé au profil sélectionné.</p>
+								</div>
+							</div>
+							<canvas id="radarChart" height="100"></canvas>
+						</div>
+						<div class="results-score-card">
+							<div class="panel-header">
+								<div>
+									<h3 class="panel-title">Analyse comparative</h3>
+								</div>
+								<div class="comparison-selector-wrap">
+									<label for="comparison-profile-select" class="comparison-label">Comparer avec</label>
+									<select id="comparison-profile-select" class="comparison-select" onchange="updateComparisonProfile(this.value)"></select>
+								</div>
+							</div>
+							<div id="comparison-match-header"></div>
+							<div id="results-score-list" class="score-list"></div>
+							<div id="comparison-profile-desc" class="comparison-profile-desc"></div>
+						</div>
+					</div>
+					<div id="comparison-analysis-panel" class="comparison-analysis-panel"></div>
+					<div class="results-bottom-bar">
+						<button id="restart-btn" class="button button-secondary" onclick="restartTest()">Recommencer</button>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="app-footer">
+			<p class="app-footer-text">© 2025 Converteo — Product Academy</p>
+		</footer>
+
+		<div id="modal" class="modal is-hidden" onclick="handleModalBackdrop(event)">
+			<div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+				<button class="icon-button" aria-label="Fermer la fenetre" onclick="closeModal()">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+				</button>
+				<div class="modal-header">
+					<div class="modal-crumbs">
+						<span id="modal-id" class="modal-id-badge"></span>
+						<span class="modal-crumb-path">
+							<span id="modal-category"></span>
+							<span class="modal-crumb-sep">›</span>
+							<span id="modal-sub"></span>
+						</span>
+					</div>
+					<h3 id="modal-title" class="modal-title"></h3>
+				</div>
+				<div class="modal-body">
+					<p id="modal-description" class="modal-desc-text"></p>
+					<div class="modal-section">
+						<div class="modal-slab">Exemple de situation</div>
+						<div class="modal-situation-box">
+							<p id="modal-situation" class="modal-situation-text"></p>
+						</div>
+					</div>
+					<div class="modal-section">
+						<div class="modal-slab">La gradation — du débutant à l'expert</div>
+						<div class="modal-levels">
+							<div class="modal-level modal-level--junior">
+								<div class="modal-level-head">
+									<span class="modal-level-tag">Débutant</span>
+									<span class="modal-level-num">Niveau 1</span>
+								</div>
+								<span id="modal-junior" class="modal-level-text"></span>
+							</div>
+							<div class="modal-level modal-level--senior">
+								<div class="modal-level-head">
+									<span class="modal-level-tag">Expert</span>
+									<span class="modal-level-num">Niveau 4</span>
+								</div>
+								<span id="modal-senior" class="modal-level-text"></span>
+							</div>
+						</div>
+					</div>
+					<div class="modal-section">
+						<div class="modal-slab">Outils</div>
+						<div id="modal-tools-tags" class="tag-list"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div><!-- end #app-shell -->
+
+	<script src="state.js?v=20260624"></script>
+	<script src="api.js?v=20260624"></script>
+	<script src="ui.js?v=20260624"></script>
+	<script src="data.js?v=20260624"></script>
+	<script src="profiles.js?v=20260624"></script>
+	<script src="parcours.js?v=20260624"></script>
+	<script src="app.js?v=20260624"></script>
+</body>
+</html>
+
