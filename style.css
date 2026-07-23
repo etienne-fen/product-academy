@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --background-page: #f4f7fb;
     --background-neutral-default: #ffffff;
     --background-neutral-muted: #f4f4f5;
@@ -1605,9 +1605,7 @@ main {
     margin-top: 28px;
 }
 
-.priority-section {
-    /* colored by --cmp-color via children */
-}
+/* .priority-section is colored by --cmp-color via children */
 
 .priority-header {
     margin-bottom: 18px;
@@ -2258,6 +2256,10 @@ main {
     .progress-card,
     .results-chart-card,
     .results-profile-card,
+    .results-score-card,
+    .modal-panel {
+        padding: 18px;
+    }
 }
 
 /* ========== PROFILES VIEW ========== */
@@ -3103,11 +3105,6 @@ main {
     }
     .pf-skill-row {
         grid-template-columns: 30px 1fr 44px 16px 46px;
-    }
-}
-    .results-score-card,
-    .modal-panel {
-        padding: 18px;
     }
 }
 
