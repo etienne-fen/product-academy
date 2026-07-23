@@ -63,19 +63,35 @@ function handleSearch(value) {
 // --- 3. ASSESSMENT LOGIC ---
 function startAssessment() {
     const nameInput = document.getElementById('user-name-input');
+    const emailInput = document.getElementById('user-email-input');
+
     if (nameInput.value.trim().length < 2) {
         UI.setNameError("Veuillez entrer un nom d'au moins 2 caracteres.");
         nameInput.focus();
         return;
     }
-    
     UI.setNameError("");
+
+    const email = emailInput.value.trim().toLowerCase();
+    if (!email.endsWith('@converteo.com')) {
+        setEmailError("Seuls les emails @converteo.com sont autorisés.");
+        emailInput.focus();
+        return;
+    }
+    setEmailError("");
+
     AppState.userName = nameInput.value.trim();
+    AppState.userEmail = email;
     AppState.latestResults = null;
     document.getElementById('onboarding-screen').classList.add('is-hidden');
     document.getElementById('assessment-container').classList.remove('is-hidden');
     document.getElementById('results-container').classList.add('is-hidden');
     renderQuestion();
+}
+
+function setEmailError(message) {
+    document.getElementById('user-email-error').textContent = message;
+    document.getElementById('user-email-input').classList.toggle('is-error', message !== "");
 }
 
 function renderQuestion() {
@@ -116,6 +132,7 @@ async function finishAssessment() {
     // Fire-and-forget: don't block the UI waiting for the Google Apps Script response
     ApiService.saveResults(AppState.userName, finalAverages, CONFIG.SCRIPT_URL, {
         shareUrl,
+        email: AppState.userEmail,
         detailedSkills: AppState.explorerData.map(skill => ({
             id: skill.id,
             cat: AppState.normalizeCategoryKey(skill.cat),

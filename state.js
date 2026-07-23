@@ -1,6 +1,7 @@
 // state.js
 const AppState = {
     userName: "",
+    userEmail: "",
     currentStep: 0,
     userRatings: {}, // Stores: { "0.1.1": 3, "0.1.2": 4 }
     explorerData: [], // Will be populated by API

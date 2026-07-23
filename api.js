@@ -73,6 +73,7 @@ const ApiService = {
 
         const payload = {
             name,
+            email: extra.email || '',
             date: new Date().toISOString(),
             shareUrl: extra.shareUrl || '',
             // Keep backward compatibility inside the main object used by most scripts.
