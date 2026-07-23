@@ -137,7 +137,13 @@ const PROFILE_SKILLS = [
 // Profile index in PROFILE_SKILLS.values: 0=PM, 1=Builder, 2=Ops
 const PROFILE_IDX = { pm: 0, builder: 1, ops: 2 };
 
-const SCORE_LABELS = ["", "Sensibilisé", "Autonome", "Expert", "Référent"];
+const SCORE_LABELS = ["Débutant", "Intermédiaire", "Avancé", "Expert"];
+function scoreLabel(v) {
+  if (v <= 1.5) return SCORE_LABELS[0];
+  if (v <= 2.5) return SCORE_LABELS[1];
+  if (v <= 3.4) return SCORE_LABELS[2];
+  return SCORE_LABELS[3];
+}
 
 const PROFILE_FICHES = {
   pm: {
@@ -430,7 +436,7 @@ const ProfilesUI = {
             <span class="pf-skill-name">${s.name}</span>
             <div class="pf-skill-bar-wrap"><div class="pf-skill-bar" style="width:${pct}%;background:${p.hex}"></div></div>
             <span class="pf-skill-score">${v % 1 === 0 ? v.toFixed(0) : v}</span>
-            <span class="pf-skill-label">${SCORE_LABELS[Math.round(v)]}</span>
+            <span class="pf-skill-label">${scoreLabel(v)}</span>
           </div>`;
         }).join("");
         return `<div class="pf-sub-block"><div class="pf-sub-name">${sub}</div>${rows}</div>`;
@@ -481,7 +487,7 @@ const ProfilesUI = {
           <div class="pf-skills-content">
             <div class="pf-skills-title">
               <span>Répartition des 56 compétences</span>
-              <span class="pf-skills-subtitle">Score sur 4 · ${SCORE_LABELS.slice(1).join(" · ")}</span>
+              <span class="pf-skills-subtitle">Score sur 4 · ${SCORE_LABELS.join(" · ")}</span>
             </div>
             <div class="pf-skills-grid">${skillGrid}</div>
           </div>
